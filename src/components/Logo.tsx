@@ -5,22 +5,13 @@ interface LogoProps {
 }
 
 const Logo = ({ variant = "dark" }: LogoProps) => {
-  const isLight = variant === "light";
   return (
-    <Link to="/" className="flex items-center gap-3 group" aria-label="BRAINS AND CO LLP — Home">
+    <Link to="/" className="flex items-center" aria-label="BRAINS AND CO LLP — Home">
       <img
-        src="/assets/logo/CAIndia.png"
-        alt="BRAINS AND CO LLP — Chartered Accountants"
-        className="h-12 w-auto transition-transform group-hover:scale-105"
+        src="/assets/logo/your-full-logo.png" // 👈 replace with your actual logo file
+        alt="BRAINS AND CO LLP"
+        className="h-12 w-auto transition-transform hover:scale-105"
       />
-      <div className="hidden sm:flex flex-col leading-tight">
-        <span className={`font-display font-bold text-base lg:text-lg tracking-tight ${isLight ? "text-white" : "text-primary"}`}>
-          BRAINS <span className="text-accent">&amp;</span> CO
-        </span>
-        <span className={`text-[10px] uppercase tracking-[0.18em] ${isLight ? "text-white/70" : "text-muted-foreground"}`}>
-          Chartered Accountants
-        </span>
-      </div>
     </Link>
   );
 };
