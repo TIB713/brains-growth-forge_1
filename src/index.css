@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* BRAINS AND CO LLP — Design System
+   Navy + Burnt Red, Premium Corporate
+   All colors HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 215 45% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 45% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 45% 12%;
+
+    /* Brand: deep navy #1A3C6E */
+    --primary: 213 61% 27%;
+    --primary-foreground: 0 0% 100%;
+    --primary-deep: 215 65% 18%;
+    --primary-soft: 213 50% 40%;
+
+    /* Brand: burnt orange-red #C0392B */
+    --accent: 6 64% 46%;
+    --accent-foreground: 0 0% 100%;
+    --accent-soft: 6 70% 55%;
+
+    --secondary: 210 30% 96%;
+    --secondary-foreground: 215 45% 12%;
+
+    --muted: 200 20% 96%;
+    --muted-foreground: 215 16% 42%;
+
+    --mint: 160 30% 96%;
+    --surface: 210 33% 98%;
+
+    --destructive: 0 75% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 20% 88%;
+    --input: 215 25% 90%;
+    --ring: 213 61% 27%;
+
+    --radius: 0.75rem;
+
+    --shadow-card: 0 1px 2px hsl(215 45% 12% / 0.04), 0 8px 24px -12px hsl(215 45% 12% / 0.08);
+    --shadow-elevated: 0 10px 30px -12px hsl(213 61% 27% / 0.18);
+    --shadow-header: 0 4px 20px -8px hsl(215 45% 12% / 0.12);
+
+    --transition-smooth: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: 'Fraunces', Georgia, serif;
+    @apply tracking-tight;
+    font-weight: 600;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent;
+  }
+
+  .section-title {
+    @apply font-display text-3xl sm:text-4xl lg:text-5xl text-primary leading-[1.1];
+  }
+
+  .accent-bar {
+    @apply h-1 w-12 rounded-full bg-accent;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-elevated;
+  }
+
+  .service-card-accent {
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card-accent::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: hsl(var(--accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .service-card-accent:hover::before {
+    transform: scaleX(1);
+  }
+}
